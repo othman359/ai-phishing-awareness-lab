@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connexion administrateur | Awareness Lab</title>
+  <link rel="stylesheet" href="css/portal.css">
+  <script src="js/login.js" defer></script>
+  <link rel="stylesheet" href="css/readability.css">
+</head>
+<body class="portal-login">
+  <main class="portal-login-layout">
+    <section class="portal-login-info">
+      <a class="portal-brand" href="index.html"><span class="portal-mark">◆</span><span>Awareness <b>Lab</b><small>Console d’administration</small></span></a>
+      <div><span class="portal-kicker">CONSOLE ADMINISTRATEUR</span><h1>Pilotez la sensibilisation.</h1><p>Consultez les résultats, suivez les catégories et préparez les scénarios pédagogiques depuis votre espace sécurisé.</p></div>
+      <small>Awareness Lab · Administration</small>
+    </section>
+    <section class="portal-login-form">
+      <div class="portal-login-card">
+        <span class="portal-kicker">ACCÈS RÉSERVÉ</span><h2>Connexion</h2><p>Utilisez votre compte administrateur.</p>
+        <form id="loginForm">
+          <label for="username">Nom d’utilisateur</label><input id="username" name="username" autocomplete="username" required>
+          <label for="password">Mot de passe</label><input id="password" name="password" type="password" autocomplete="current-password" required>
+          <p id="loginMessage" role="alert"></p>
+          <button id="loginButton" class="portal-btn" type="submit">Se connecter</button>
+        </form>
+        <a class="portal-back" href="index.html">← Retour à l’espace participant</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

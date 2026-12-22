@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Console administrateur | Awareness Lab</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/portal.css">
+  <script src="js/dashboard.js" defer></script>
+  <script src="js/ai-learning-lab.js" defer></script>
+  <script src="js/admin-nav.js" defer></script>
+  <link rel="stylesheet" href="css/readability.css">
+</head>
+<body class="dashboard-page portal-admin">
+  <aside class="portal-sidebar">
+    <a class="portal-brand" href="dashboard.html"><span class="portal-mark">◆</span><span>Awareness <b>Lab</b><small>Console administrateur</small></span></a>
+    <div class="portal-side-label">ESPACE DE TRAVAIL</div>
+    <nav class="portal-side-nav" aria-label="Navigation administrateur">
+      <a href="#overview" class="active">Vue d’ensemble</a>
+      <a href="#categories">Résultats par catégorie</a>
+      <a href="#aiLearningLab">Scénarios pédagogiques</a>
+    </nav>
+    <div class="portal-side-bottom"><a href="index.html">Espace participant ↗</a><button id="logoutButton" type="button" class="logout-button">Déconnexion</button></div>
+  </aside>
+  <main class="dashboard-main portal-admin-content">
+    <section class="dashboard-heading" id="overview">
+      <div><div class="eyebrow">CONSOLE ADMINISTRATEUR</div><h1>Vue d’ensemble</h1><p>Suivez l’activité et les résultats de sensibilisation.</p></div>
+      <button id="refreshButton" type="button" class="portal-btn">Actualiser les données</button>
+    </section>
+    <div id="loadingMessage" role="status">Chargement des statistiques…</div>
+    <div id="errorMessage" class="hidden" role="alert">Impossible de charger les statistiques. Vérifiez la connexion au serveur.</div>
+    <section id="dashboardContent" class="hidden">
+      <div class="dashboard-cards">
+        <article class="stat-card"><p>Participants</p><h2 id="totalParticipants">0</h2><span>Participants inscrits</span></article>
+        <article class="stat-card"><p>Quiz terminés</p><h2 id="totalAttempts">0</h2><span>Tentatives enregistrées</span></article>
+        <article class="stat-card"><p>Score moyen</p><h2 id="averageScore">0%</h2><span>Moyenne des résultats</span></article>
+        <article class="stat-card"><p>Taux de réussite</p><h2 id="successRate">0%</h2><span>Réponses correctes</span></article>
+      </div>
+      <div class="dashboard-grid">
+        <section class="dashboard-panel">
+          <h2>Répartition des réponses</h2><p class="panel-description">Résultats des évaluations enregistrées.</p>
+          <div class="answer-stat"><span>Réponses correctes</span><strong id="correctAnswers">0</strong></div>
+          <div class="answer-bar"><div id="correctBar" class="correct-bar"></div></div>
+          <div class="answer-stat"><span>Réponses incorrectes</span><strong id="incorrectAnswers">0</strong></div>
+          <div class="answer-bar"><div id="incorrectBar" class="incorrect-bar"></div></div>
+          <div class="total-answers">Total : <strong id="totalAnswers">0</strong> réponses</div>
+        </section>
+        <section class="dashboard-panel">
+          <h2>Consentement</h2><p class="panel-description">Participants ayant accepté l’enregistrement de leurs résultats.</p>
+          <div class="consent-number" id="consentedParticipants">0</div>
+        </section>
+      </div>
+      <section class="dashboard-panel category-panel" id="categories">
+        <h2>Résultats par catégorie</h2><p class="panel-description">Repérez les sujets à approfondir.</p>
+        <div id="categoryStats"></div>
+      </section>
+      <p id="lastUpdated" class="last-updated"></p>
+    </section>
+    <section id="aiLearningLab" class="ai-learning-section">
+      <div class="ai-learning-heading"><div><div class="eyebrow">OUTILS PÉDAGOGIQUES</div><h2>AI Learning Lab</h2><p>Préparez et consultez des scénarios fictifs de sensibilisation.</p></div><span class="ai-status">Gemini AI</span></div>
+      <div class="ai-learning-grid">
+        <div class="dashboard-panel ai-generator-panel">
+          <h2>Générateur de scénarios</h2>
+          <form id="aiScenarioForm">
+            <label for="aiTopic">Thème pédagogique</label><input id="aiTopic" name="topic" minlength="5" maxlength="200" placeholder="Ex. : Phishing par email" required>
+            <label for="aiDifficulty">Niveau de difficulté</label>
+            <select id="aiDifficulty" name="difficulty"><option value="beginner">Débutant</option><option value="intermediate">Intermédiaire</option><option value="advanced">Avancé</option></select>
+            <button type="submit" id="aiGenerateButton" class="portal-btn">Générer un scénario</button>
+          </form>
+          <p id="aiGenerationStatus" role="status" aria-live="polite"></p>
+        </div>
+        <div class="dashboard-panel ai-history-panel">
+          <div class="ai-history-heading"><h2>Historique</h2><button type="button" id="aiRefreshButton">Actualiser</button></div>
+          <div id="aiScenarioHistory"><p>Chargement des scénarios…</p></div>
+        </div>
+      </div>
+      <div id="aiScenarioResult" class="dashboard-panel ai-result-panel hidden" aria-live="polite"><h2 id="aiResultTitle">Scénario généré</h2><div id="aiResultContent"></div></div>
+    </section>
+  </main>
+</body>
+</html>

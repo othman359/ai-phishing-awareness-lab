@@ -1,0 +1,166 @@
+:root {
+  --p-ink:#17243a; --p-muted:#596b82; --p-blue:#245bd6; --p-blue-dark:#1946b2;
+  --p-teal:#087d78; --p-line:#dce5f0; --p-bg:#f3f6fb; --p-white:#fff;
+  --p-shadow:0 12px 34px rgba(29,52,87,.08);
+}
+*,*::before,*::after { box-sizing:border-box }
+html { scroll-behavior:smooth; scroll-padding-top:90px }
+body.portal-public, body.portal-admin, body.portal-login {
+  margin:0; background:var(--p-bg); color:var(--p-ink);
+  font-family:Inter,"Segoe UI",Arial,sans-serif; line-height:1.55;
+}
+.portal-public h1,.portal-public h2,.portal-public h3,.portal-admin h1,.portal-admin h2,.portal-admin h3,.portal-login h1,.portal-login h2 {
+  color:var(--p-ink); line-height:1.18; letter-spacing:-.025em;
+}
+.portal-public a,.portal-admin a,.portal-login a { text-decoration:none }
+.portal-public :focus-visible,.portal-admin :focus-visible,.portal-login :focus-visible {
+  outline:3px solid #5998ff; outline-offset:3px;
+}
+.portal-wrap { width:min(1180px, calc(100% - 48px)); margin-inline:auto }
+.portal-header { position:sticky; top:0; z-index:10; background:rgba(255,255,255,.97); border-bottom:1px solid var(--p-line) }
+.portal-header-inner { min-height:76px; display:flex; align-items:center; justify-content:space-between; gap:24px }
+.portal-brand { display:inline-flex; align-items:center; gap:12px; color:var(--p-ink); font-size:20px; font-weight:700; line-height:1.15 }
+.portal-brand b { color:var(--p-blue) }
+.portal-brand small { display:block; margin-top:4px; color:var(--p-muted); font-size:11px; font-weight:600; letter-spacing:.04em }
+.portal-mark { display:grid; place-items:center; width:42px; height:42px; border-radius:13px; background:var(--p-blue); color:white; font-size:22px }
+.portal-nav { display:flex; gap:8px; align-items:center }
+.portal-nav a,.portal-side-nav a { padding:9px 13px; border-radius:9px; color:var(--p-muted); font-size:14px; font-weight:650 }
+.portal-nav a:hover { background:#eaf1ff; color:var(--p-blue) }
+.portal-hero { background:linear-gradient(125deg,#eaf2ff 0%,#f8fbff 58%,#e5f4f1 100%); border-bottom:1px solid var(--p-line) }
+.portal-hero-inner { min-height:340px; padding-block:54px; display:grid; grid-template-columns:1.6fr .7fr; align-items:center; gap:35px }
+.portal-kicker,.portal-label,.portal-side-label { display:block; color:var(--p-teal); font-size:11px; font-weight:750; letter-spacing:.14em; text-transform:uppercase }
+.portal-hero h1,.portal-login-info h1 { margin:13px 0; font-size:clamp(34px,4.5vw,58px); max-width:730px; font-weight:750 }
+.portal-hero p,.portal-lead,.portal-login-info p { color:var(--p-muted); max-width:700px; font-size:16px; margin:0 0 22px }
+.portal-actions { display:flex; flex-wrap:wrap; gap:12px }
+.portal-btn,.portal-public .portal-btn,.portal-admin .portal-btn,.portal-login .portal-btn {
+  display:inline-flex; justify-content:center; align-items:center; gap:8px; min-height:44px;
+  padding:11px 18px; border:1px solid var(--p-blue); border-radius:10px;
+  background:var(--p-blue); color:#fff; font-size:14px; font-weight:700; cursor:pointer;
+}
+.portal-btn:hover { background:var(--p-blue-dark); color:#fff }
+.portal-btn-quiet,.portal-public .portal-btn-quiet { background:white; color:var(--p-blue); border-color:#bfd0ee }
+.portal-btn-quiet:hover { background:#eaf1ff; color:var(--p-blue) }
+.portal-hero-visual { display:grid; place-items:center }
+.portal-visual-ring { display:grid; place-items:center; width:190px; aspect-ratio:1; border:1px solid #b7cdf1; border-radius:50%; background:radial-gradient(circle,#fff 35%,#dce9ff 36%,#edf4ff 67%); box-shadow:0 0 0 22px rgba(87,136,222,.08) }
+.portal-visual-ring svg { width:76px; color:var(--p-blue) }
+.portal-section { padding-block:45px; scroll-margin-top:20px }
+.portal-section h2 { font-size:clamp(27px,3vw,39px); margin:7px 0 9px }
+.portal-modules { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin-top:25px }
+.portal-public .portal-modules .training-card {
+  display:flex; flex-direction:column; align-items:flex-start; min-height:235px; padding:22px;
+  border:1px solid var(--p-line) !important; border-radius:16px; background:white !important; box-shadow:var(--p-shadow); color:var(--p-ink) !important;
+}
+.portal-module-icon { display:grid; place-items:center; width:40px; height:40px; margin-bottom:14px; background:#eaf1ff; color:var(--p-blue); border-radius:11px; font-weight:750 }
+.portal-public .training-card h3 { margin:7px 0; font-size:20px }
+.portal-public .training-card p { color:var(--p-muted); font-size:14px; margin:0 0 8px; flex:1 }
+.portal-public .portal-modules .training-card h3 { color:var(--p-ink) !important }
+.portal-public .portal-modules .training-card p { color:var(--p-muted) !important }
+.portal-public .module-read-button {
+  margin-top:12px; padding:9px 13px; border:1px solid #bed0f3; border-radius:9px;
+  background:#edf3ff; color:var(--p-blue); font-weight:700; cursor:pointer;
+}
+.portal-public .module-read-button:hover { background:#dbe8ff }
+.portal-evaluation { border-top:1px solid var(--p-line) }
+.portal-form-card,.portal-login-card { background:white; border:1px solid var(--p-line); border-radius:16px; box-shadow:var(--p-shadow); padding:24px }
+.portal-form-card { max-width:580px }
+.portal-form-card form,.portal-login-card form,.portal-admin #aiScenarioForm { display:grid; gap:10px }
+.portal-form-card label,.portal-login-card label,.portal-admin label { font-weight:650; font-size:14px; color:var(--p-ink) }
+.portal-form-card input[type=text],.portal-login-card input,.portal-admin input,.portal-admin select {
+  width:100%; border:1px solid #c9d5e5; border-radius:9px; padding:11px 12px; background:white; color:var(--p-ink); font:inherit;
+}
+.portal-consent { display:flex; gap:10px; align-items:flex-start; margin:5px 0 9px; font-weight:500 !important }
+.portal-consent input { accent-color:var(--p-blue); margin-top:4px }
+.portal-footer { border-top:1px solid var(--p-line); background:white; padding:20px 0; color:var(--p-muted); font-size:13px }
+.portal-footer .portal-wrap { display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px }
+.portal-footer a,.portal-back { color:var(--p-blue); font-weight:650 }
+.portal-public .course-container,.portal-public .quiz-placeholder:not(.portal-form-card) {
+  background:white; border:1px solid var(--p-line); color:var(--p-ink); border-radius:16px; padding:24px; margin-top:22px;
+}
+.portal-public .course-container h2,.portal-public .course-container h3,.portal-public .quiz-placeholder h2,.portal-public .quiz-placeholder h3 { color:var(--p-ink) !important }
+.portal-public .course-container p,.portal-public .quiz-placeholder p { color:var(--p-muted) !important }
+.portal-public .course-point,.portal-public .course-scenario,.portal-public .course-warning,.portal-public .course-check,.portal-public .quiz-scenario,.portal-public .quiz-option {
+  background:#f4f7fc !important; border-color:var(--p-line) !important; color:var(--p-ink) !important;
+}
+.portal-public .course-option { background:#f8faff; color:var(--p-ink); border-color:var(--p-line) }
+.portal-public .course-option.is-incorrect { background:#fff0f0 !important; border-color:#dc2626 !important; color:#991b1b !important }
+.portal-public .course-option.is-correct { background:#e8f8ee !important; border-color:#16a34a !important }
+.portal-public .module-reader { position:fixed; inset:0; margin:auto; background:white; color:var(--p-ink); border-color:var(--p-line); box-shadow:var(--p-shadow) }
+.portal-public .module-reader h2,.portal-public .module-reader h3 { color:var(--p-ink) !important }
+.portal-public .module-reader p { color:var(--p-muted) !important }
+.portal-public .reader-close,.portal-public .reader-tab { background:#f1f5fc; color:var(--p-ink); border-color:var(--p-line) }
+.portal-public .reader-tab[aria-pressed=true] { background:#e2ecff; color:var(--p-blue); border-color:#9bb8ed }
+.portal-public .reader-note { border-color:var(--p-line) }
+.portal-admin { min-height:100vh; display:grid; grid-template-columns:245px minmax(0,1fr) }
+.portal-sidebar { position:sticky; top:0; height:100vh; display:flex; flex-direction:column; gap:18px; padding:24px 16px; background:#14233a; color:white }
+.portal-sidebar .portal-brand,.portal-sidebar .portal-brand b { color:white }
+.portal-sidebar .portal-brand small,.portal-side-label { color:#a9bdd7 }
+.portal-side-label { margin:24px 9px 0 }
+.portal-side-nav { display:grid; gap:5px }
+.portal-side-nav a,.portal-side-bottom a { color:#c1d0e4 }
+.portal-side-nav a:hover,.portal-side-nav a.active { background:#263e61; color:white }
+.portal-side-bottom { display:grid; gap:12px; margin-top:auto; padding:14px 8px 0; border-top:1px solid #35465f; font-size:14px }
+.portal-side-bottom button { border:1px solid #536984; border-radius:9px; padding:10px; color:white; background:#263a54; cursor:pointer }
+.portal-admin .portal-admin-content { width:100%; max-width:1500px; margin:0 auto; padding:clamp(20px,3vw,46px); min-width:0 }
+.portal-admin .dashboard-heading { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:15px; margin:0 0 24px }
+.portal-admin .dashboard-heading h1 { margin:5px 0; font-size:clamp(28px,3vw,40px) }
+.portal-admin .dashboard-heading p,.portal-admin .panel-description,.portal-admin .last-updated { color:var(--p-muted) }
+.portal-admin .eyebrow { color:var(--p-teal); font-size:11px; font-weight:750; letter-spacing:.13em }
+.portal-admin .dashboard-cards { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:20px }
+.portal-admin .stat-card,.portal-admin .dashboard-panel,.portal-admin .ai-learning-section {
+  background:white; border:1px solid var(--p-line); border-radius:15px; box-shadow:var(--p-shadow); padding:20px; color:var(--p-ink);
+}
+.portal-admin .stat-card p { color:var(--p-muted); font-size:14px; margin:0 }
+.portal-admin .stat-card h2 { color:var(--p-blue); font-size:30px; margin:8px 0 }
+.portal-admin .stat-card span { color:var(--p-muted); font-size:12px }
+.portal-admin .dashboard-grid,.portal-admin .ai-learning-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-bottom:20px }
+.portal-admin .category-panel,.portal-admin .ai-learning-section { margin-top:20px }
+.portal-admin .ai-learning-section .dashboard-panel { box-shadow:none; background:#f8faff }
+.portal-admin .ai-learning-heading { display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:18px }
+.portal-admin .ai-status { color:var(--p-teal); background:#e4f5f1; padding:5px 10px; border-radius:20px; font-size:12px; align-self:start }
+.portal-admin .answer-bar,.portal-admin .category-track { background:#e5ebf4 }
+.portal-admin .correct-bar,.portal-admin .category-fill { background:var(--p-teal) }
+.portal-admin .incorrect-bar { background:#dc5963 }
+.portal-admin .answer-stat,.portal-admin .total-answers,.portal-admin .category-item p,
+.portal-admin .ai-learning-heading p,.portal-admin .ai-history-card p,
+.portal-admin #aiScenarioHistory > p,.portal-admin .ai-result-block li { color:var(--p-muted) }
+.portal-admin .consent-number,.portal-admin .category-header span { color:var(--p-teal) }
+.portal-admin .ai-generator-panel label,.portal-admin .ai-history-card h3,
+.portal-admin .ai-result-block h3 { color:var(--p-ink) }
+.portal-admin .ai-generator-panel input,.portal-admin .ai-generator-panel select,
+.portal-admin .ai-generator-panel select option { background:white; color:var(--p-ink); border-color:#c9d5e5 }
+.portal-admin .ai-history-card,.portal-admin .ai-result-block { background:#f4f7fc; border-color:var(--p-line) }
+.portal-admin #aiRefreshButton,.portal-admin .ai-history-card button {
+  background:#eaf1ff; color:var(--p-blue); border:1px solid #c4d4ef; border-radius:8px;
+}
+.portal-admin .hidden,.portal-public .hidden { display:none !important }
+.portal-login-layout { min-height:100vh; display:grid; grid-template-columns:1fr 1fr }
+.portal-login-info { padding:clamp(26px,5vw,72px); display:flex; flex-direction:column; justify-content:space-between; gap:30px; background:linear-gradient(145deg,#14233a,#214976); color:#c9d9ef }
+.portal-login-info .portal-brand,.portal-login-info h1 { color:white }
+.portal-login-info .portal-brand b,.portal-login-info .portal-kicker { color:#8fd9d2 }
+.portal-login-info .portal-brand small,.portal-login-info p { color:#c9d9ef }
+.portal-login-form { display:grid; place-items:center; padding:24px }
+.portal-login-card { width:min(440px,100%); padding:30px }
+.portal-login-card h2 { margin:8px 0; font-size:32px }
+.portal-login-card p { color:var(--p-muted) }
+.portal-login-card #loginMessage { color:#b4232d; min-height:1em }
+.portal-back { display:inline-block; margin-top:18px; font-size:14px }
+@media(max-width:900px) {
+  .portal-admin { grid-template-columns:1fr }
+  .portal-sidebar { position:static; height:auto; gap:10px; padding:14px 20px }
+  .portal-side-label { margin:0 }
+  .portal-side-nav { display:flex; flex-wrap:wrap }
+  .portal-side-bottom { display:flex; align-items:center; margin:0; padding-top:8px }
+  .portal-admin .dashboard-cards { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+@media(max-width:680px) {
+  .portal-wrap { width:calc(100% - 30px) }
+  .portal-header-inner { align-items:flex-start; flex-direction:column; padding-block:12px; gap:8px }
+  .portal-nav { flex-wrap:wrap; gap:2px }
+  .portal-hero-inner { grid-template-columns:1fr; min-height:0; padding-block:32px }
+  .portal-hero-visual { display:none }
+  .portal-modules,.portal-admin .dashboard-grid,.portal-admin .ai-learning-grid,.portal-login-layout { grid-template-columns:1fr }
+  .portal-public .portal-modules .training-card { min-height:0 }
+  .portal-login-info { gap:18px; padding:22px }
+  .portal-login-info h1 { font-size:32px }
+}
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto } }

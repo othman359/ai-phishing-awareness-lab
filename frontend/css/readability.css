@@ -1,0 +1,116 @@
+/* Shared typography and contrast for the light portal surfaces. */
+:root {
+  --p-ink: #17243a;
+  --p-muted: #41536b;
+  --p-blue: #214fbe;
+  --p-blue-dark: #173b96;
+  --p-teal: #086b66;
+}
+body.portal-public, body.portal-admin, body.portal-login {
+  font-family: "Segoe UI", system-ui, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.portal-public button, .portal-admin button, .portal-login button,
+.portal-public input, .portal-admin input, .portal-login input,
+.portal-public select, .portal-admin select, .portal-login select {
+  font-family: inherit;
+}
+.portal-public .portal-kicker, .portal-public .portal-label,
+.portal-admin .eyebrow, .portal-login .portal-kicker {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .1em;
+}
+.portal-public .portal-nav a, .portal-admin .portal-side-nav a,
+.portal-public .portal-btn, .portal-admin .portal-btn, .portal-login .portal-btn,
+.portal-public .portal-form-card label, .portal-login .portal-login-card label,
+.portal-admin label {
+  font-size: 15px;
+}
+.portal-public .course-container p, .portal-public .quiz-placeholder p,
+.portal-public .module-reader p, .portal-public .training-card p,
+.portal-admin .ai-learning-heading p, .portal-admin .panel-description,
+.portal-admin .stat-card p, .portal-admin .category-item p,
+.portal-login .portal-login-card p {
+  color: var(--p-muted) !important;
+  font-size: 16px;
+  line-height: 1.65;
+}
+.portal-admin .ai-result-panel {
+  background: #fff;
+  border-color: #cbd7e6;
+}
+.portal-admin .ai-result-panel > h2 {
+  color: var(--p-ink);
+  font-size: 24px;
+}
+.portal-admin .ai-result-block, .portal-admin .ai-history-card {
+  background: #f4f7fc;
+  border-color: #d2ddeb;
+}
+.portal-admin .ai-result-block h3, .portal-admin .ai-history-card h3 {
+  color: #17243a;
+  font-size: 17px;
+  font-weight: 700;
+}
+.portal-admin .ai-result-block p, .portal-admin .ai-result-block li,
+.portal-admin .ai-history-card p, .portal-admin #aiScenarioHistory > p {
+  color: #33445c;
+  font-size: 16px;
+  line-height: 1.65;
+}
+.portal-admin .ai-result-metadata, .portal-admin #aiGenerationStatus,
+.portal-admin .last-updated {
+  color: #41536b;
+  font-size: 15px;
+}
+.portal-admin #aiRefreshButton, .portal-admin .ai-history-card button {
+  color: #214fbe;
+  font-size: 14px;
+  font-weight: 650;
+}
+.portal-admin .ai-status { color: #08645d; font-size: 14px; }
+.portal-public .course-point, .portal-public .course-scenario,
+.portal-public .course-warning, .portal-public .course-check,
+.portal-public .quiz-scenario, .portal-public .quiz-option,
+.portal-public .course-option {
+  color: #17243a !important;
+  font-size: 16px;
+}
+.portal-public .course-warning strong { color: #854d0e; }
+.portal-public .course-feedback.correct { color: #166534; background: #eaf8ef; }
+.portal-public .course-feedback.incorrect { color: #991b1b; background: #fff0f0; }
+.portal-public .module-reader h2, .portal-public .module-reader h3,
+.portal-public .course-container h2, .portal-public .course-container h3 {
+  color: #17243a !important;
+}
+.portal-public .reader-tab, .portal-public .reader-close,
+.portal-login .participant-tabs button {
+  font-size: 15px;
+}
+.portal-public input::placeholder, .portal-admin input::placeholder,
+.portal-login input::placeholder { color: #596b82; opacity: 1; }
+.portal-admin .portal-sidebar a, .portal-admin .portal-sidebar button {
+  font-size: 15px;
+}
+.portal-login .portal-login-info p, .portal-login .portal-login-info small {
+  color: #d5e4f5;
+}
+@media (max-width: 680px) {
+  .portal-admin .ai-result-block p, .portal-admin .ai-result-block li {
+    font-size: 16px;
+  }
+}
+.portal-admin .category-header, .portal-admin .category-header strong {
+  color: #17243a;
+  font-size: 16px;
+}
+.portal-admin .category-header span, .portal-admin .category-item p,
+.portal-admin .answer-stat, .portal-admin .total-answers {
+  color: #41536b;
+  font-size: 15px;
+}
+.portal-admin .category-item { border-color: #d2ddeb; }
+.portal-admin .stat-card span { font-size: 14px; }
+.portal-admin .dashboard-heading p { font-size: 16px; }

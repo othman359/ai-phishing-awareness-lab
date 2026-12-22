@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Espace de formation et de sensibilisation à la cybersécurité.">
+  <title>Académie | Awareness Lab</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/formation-quiz.css">
+  <link rel="stylesheet" href="css/portal.css">
+  <link rel="stylesheet" href="css/participant-auth.css">
+  <script src="js/course.js" defer></script>
+  <script src="js/participant-auth.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <link rel="stylesheet" href="css/readability.css">
+</head>
+<body class="portal-public" data-participant-auth="portal">
+  <header class="portal-header">
+    <div class="portal-wrap portal-header-inner">
+      <a class="portal-brand" href="#accueil"><span class="portal-mark" aria-hidden="true">◆</span><span>Awareness <b>Lab</b><small>Académie cybersécurité</small></span></a>
+      <nav class="portal-nav" aria-label="Navigation principale">
+        <a href="#accueil">Accueil</a><a href="#formation">Formations</a><a href="#quiz">Évaluation</a><a href="participant-login.html">Mon espace</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section id="accueil" class="portal-hero">
+      <div class="portal-wrap portal-hero-inner">
+        <div>
+          <span class="portal-kicker">ESPACE PARTICIPANT</span>
+          <h1>Développez vos réflexes en cybersécurité.</h1>
+          <p>Explorez les cours, vérifiez vos connaissances et progressez à votre rythme grâce à des exemples pratiques.</p>
+          <div class="portal-actions"><a class="portal-btn" href="#formation">Explorer les formations <span aria-hidden="true">→</span></a><a class="portal-btn portal-btn-quiet" href="#quiz">Passer l’évaluation</a></div>
+        </div>
+        <div class="portal-hero-visual" aria-hidden="true"><div class="portal-visual-ring"><svg viewBox="0 0 64 72" fill="none"><path d="M32 4 57 14v20c0 16-10 26-25 34C17 60 7 50 7 34V14L32 4Z" stroke="currentColor" stroke-width="3"/><path d="m21 35 8 8 15-17" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+      </div>
+    </section>
+    <section id="formation" class="portal-wrap portal-section">
+      <span class="portal-kicker">BIBLIOTHÈQUE DE COURS</span>
+      <h2>Formations</h2>
+      <p class="portal-lead">Sélectionnez un module pour lire ses deux leçons, les exemples et les points à retenir.</p>
+      <div class="portal-modules">
+        <article class="training-card"><span class="portal-module-icon">01</span><span class="portal-label">MODULE 01 · 2 LEÇONS</span><h3>Menaces et ingénierie sociale</h3><p>Phishing, manipulation, IA générative et usurpation d’identité.</p></article>
+        <article class="training-card"><span class="portal-module-icon">02</span><span class="portal-label">MODULE 02 · 2 LEÇONS</span><h3>Analyse technique</h3><p>DNS, TCP, Wireshark, empreintes et analyse de fichiers.</p></article>
+        <article class="training-card"><span class="portal-module-icon">03</span><span class="portal-label">MODULE 03 · 2 LEÇONS</span><h3>Protection et détection</h3><p>Authentification, MFA, JWT, SOC et investigation.</p></article>
+      </div>
+    </section>
+    <section id="quiz" class="portal-wrap portal-section portal-evaluation">
+      <span class="portal-kicker">ÉVALUATION</span><h2>Vérifiez vos connaissances</h2>
+      <p class="portal-lead">Connectez-vous à votre compte participant pour suivre le parcours et enregistrer vos résultats.</p>
+      <div id="registration" class="portal-form-card">
+        <div class="participant-tabs" aria-label="Accès participant">
+          <button type="button" id="participantLoginMode" aria-pressed="true">Connexion</button>
+          <button type="button" id="participantRegisterMode" aria-pressed="false">Créer un compte</button>
+        </div>
+        <form id="registrationForm">
+          <label for="participantCode">Code participant</label>
+          <input id="participantCode" type="text" maxlength="50" autocomplete="username" placeholder="Ex. : USER-003" required>
+          <label for="participantPassword">Mot de passe</label>
+          <input id="participantPassword" type="password" maxlength="128" autocomplete="current-password" required>
+          <label id="participantConfirmLabel" class="hidden" for="participantConfirmPassword">Confirmer le mot de passe</label>
+          <input id="participantConfirmPassword" class="hidden" type="password" maxlength="128" autocomplete="new-password">
+          <label id="participantConsent" class="portal-consent hidden"><input type="checkbox" id="consent"><span>J’accepte de participer et d’enregistrer mes résultats.</span></label>
+          <p id="participantAuthMessage" role="status" aria-live="polite"></p>
+          <button type="submit" class="portal-btn">Se connecter →</button>
+        </form>
+      </div>
+      <div id="participantSession" class="participant-session hidden">
+        <span id="participantSessionName"></span>
+        <button type="button" id="participantLogout">Se déconnecter</button>
+      </div>
+      <div id="courseContainer" class="course-container hidden"></div>
+      <div id="quizContainer" class="quiz-placeholder hidden"></div>
+      <div id="resultContainer" class="quiz-placeholder hidden"></div>
+    </section>
+  </main>
+  <footer class="portal-footer"><div class="portal-wrap"><span>Awareness Lab · Formation cybersécurité</span><a href="login.html">Espace administration</a></div></footer>
+</body>
+</html>

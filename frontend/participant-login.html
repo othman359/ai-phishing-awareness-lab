@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Espace participant | Awareness Lab</title>
+  <link rel="stylesheet" href="css/portal.css">
+  <link rel="stylesheet" href="css/participant-auth.css">
+  <script src="js/participant-auth.js" defer></script>
+  <link rel="stylesheet" href="css/readability.css">
+</head>
+<body class="portal-login" data-participant-auth="standalone">
+  <main class="portal-login-layout">
+    <section class="portal-login-info">
+      <a class="portal-brand" href="index.html"><span class="portal-mark">◆</span><span>Awareness <b>Lab</b><small>Espace participant</small></span></a>
+      <div><span class="portal-kicker">FORMATION CYBERSÉCURITÉ</span><h1>Retrouvez votre parcours.</h1>
+        <p>Connectez-vous pour accéder à votre évaluation et enregistrer vos résultats.</p></div>
+      <small>Awareness Lab · Participant</small>
+    </section>
+    <section class="portal-login-form">
+      <div class="portal-login-card">
+        <span class="portal-kicker">ESPACE PARTICIPANT</span>
+        <h2 id="participantAuthTitle">Connexion</h2>
+        <div class="participant-tabs" aria-label="Accès participant">
+          <button type="button" id="participantLoginMode" aria-pressed="true">Connexion</button>
+          <button type="button" id="participantRegisterMode" aria-pressed="false">Créer un compte</button>
+        </div>
+        <form id="registrationForm">
+          <label for="participantCode">Code participant</label>
+          <input id="participantCode" autocomplete="username" maxlength="50" required>
+          <label for="participantPassword">Mot de passe</label>
+          <input id="participantPassword" type="password" autocomplete="current-password" maxlength="128" required>
+          <label id="participantConfirmLabel" class="hidden" for="participantConfirmPassword">Confirmer le mot de passe</label>
+          <input id="participantConfirmPassword" class="hidden" type="password" autocomplete="new-password" maxlength="128">
+          <label id="participantConsent" class="portal-consent hidden"><input id="consent" type="checkbox"><span>J’accepte de participer et d’enregistrer mes résultats.</span></label>
+          <p id="participantAuthMessage" role="status" aria-live="polite"></p>
+          <button type="submit" class="portal-btn">Se connecter →</button>
+        </form>
+        <a class="portal-back" href="index.html">← Retour aux formations</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
